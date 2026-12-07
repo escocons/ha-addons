@@ -1,5 +1,5 @@
 name: EC Deploy
-version: "0.1.1"
+version: "0.1.0"
 slug: ec_deploy
 description: Holt Änderungen aus GitHub (main) und spielt sie in Home Assistant ein
 arch:
