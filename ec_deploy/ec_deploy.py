@@ -245,10 +245,16 @@ def main() -> None:
     schreibe_zugang()
     schluessel = oeffentlicher_schluessel()
     log(f"EC Deploy läuft. Deploy Key: {schluessel}")
+    vorher_fehler = False
     while True:
         try:
             runde(optionen, schluessel)
+            if vorher_fehler:  # Fehlermeldung im Sensor löschen, sobald es wieder läuft
+                setze_sensor(LETZTER.read_text().strip() if LETZTER.exists() else "",
+                             ergebnis="ok", deploy_key=schluessel)
+                vorher_fehler = False
         except Exception as fehler:  # noqa: BLE001 – Add-on soll weiterlaufen
+            vorher_fehler = True
             log(f"Runde fehlgeschlagen: {fehler}")
             setze_sensor(LETZTER.read_text().strip() if LETZTER.exists() else "",
                          ergebnis=f"Runde fehlgeschlagen: {fehler}"[:250], deploy_key=schluessel)
