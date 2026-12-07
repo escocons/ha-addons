@@ -1,5 +1,5 @@
 name: EC Deploy
-version: "0.2.0"
+version: "0.2.1"
 slug: ec_deploy
 description: Holt Änderungen aus GitHub (main) und spielt sie in Home Assistant ein – und sichert vorher, was direkt in HA geändert wurde, nach GitHub
 arch:

@@ -353,6 +353,8 @@ def runde(optionen: dict, schluessel: str) -> None:
 
     # 2. Einspielen, was neu in GitHub ist (wie bisher).
     if neu == letzter or (FEHLER.exists() and FEHLER.read_text().strip() == neu):
+        if not _SENSOR["stand"]:  # nach einem Neustart: eingespielten Stand zeigen statt „unbekannt“
+            _SENSOR.update(stand=letzter, attribute={"ergebnis": "ok", "deploy_key": schluessel})
         sende_sensor()
         return
 
