@@ -1,7 +1,7 @@
 name: EC Deploy
-version: "0.1.0"
+version: "0.2.0"
 slug: ec_deploy
-description: Holt Änderungen aus GitHub (main) und spielt sie in Home Assistant ein
+description: Holt Änderungen aus GitHub (main) und spielt sie in Home Assistant ein – und sichert vorher, was direkt in HA geändert wurde, nach GitHub
 arch:
   - amd64
 startup: application
@@ -14,7 +14,10 @@ options:
   repo: git@github.com:escocons/ec-hausautomation.git
   branch: main
   intervall_sekunden: 60
+  # Rückweg HA → GitHub: aus | probe (nur anzeigen, was hochgeladen würde) | an
+  rueckweg: probe
 schema:
   repo: str
   branch: str
   intervall_sekunden: int(30,3600)
+  rueckweg: "list(aus|probe|an)?"
